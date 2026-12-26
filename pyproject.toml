@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "materialsdatadoctor"
+version = "0.1.0"
+description = "Offline validation and normalization of explicit-unit thin-film measurements"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Saleh Aldwais"}]
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.scripts]
+materialsdatadoctor = "materialsdatadoctor.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["materialsdatadoctor*"]

@@ -1,0 +1,9 @@
+sample_id,measurement_type,replicate_id,value,unit,uncertainty,uncertainty_unit
+synthetic-A,thickness,1,17.2,nm,0.4,nm
+synthetic-A,thickness,2,0.0174,um,0.0005,um
+synthetic-A,thickness,3,178,Å,5,Å
+synthetic-A,mass,1,0.0032,g,0.01,mg
+synthetic-A,mass,2,3.3,mg,0.02,mg
+synthetic-B,thickness,1,31,nm,,
+synthetic-B,thickness,2,32,nm,1,nm
+synthetic-B,thickness,3,48,nm,1,nm

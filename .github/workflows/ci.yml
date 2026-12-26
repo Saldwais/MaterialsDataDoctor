@@ -1,0 +1,26 @@
+name: Test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit and CLI tests
+        run: python -m unittest discover -s tests -v
+      - name: Synthetic example
+        run: python -m materialsdatadoctor examples/measurements.csv --json /tmp/materials.report.json --csv /tmp/materials.normalized.csv --summary-csv /tmp/materials.summary.csv
+      - name: Intentional invalid example
+        run: |
+          status=0
+          python -m materialsdatadoctor examples/problematic.csv || status=$?
+          test "$status" -eq 1
