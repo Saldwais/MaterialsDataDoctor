@@ -1,6 +1,8 @@
 # MaterialsDataDoctor
 
-![MaterialsDataDoctor marketing illustration](docs/marketing/project-cover.jpg)
+[![MaterialsDataDoctor project showcase and documented evidence](docs/marketing/project-evidence.jpg)](https://github.com/Saldwais/MaterialsDataDoctor/blob/main/validation/epfl-viscous-film-thickness.md)
+
+**[Explore the documented evidence](https://github.com/Saldwais/MaterialsDataDoctor/blob/main/validation/epfl-viscous-film-thickness.md)** · [View original project artwork](docs/marketing/project-cover.jpg)
 
 **A small, auditable data-quality check for thin-film coupon characterization.**
 
