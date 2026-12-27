@@ -24,3 +24,5 @@ jobs:
           status=0
           python -m materialsdatadoctor examples/problematic.csv || status=$?
           test "$status" -eq 1
+      - name: Optional limit screening example
+        run: python -m materialsdatadoctor examples/measurements.csv --limits examples/limits.json --json /tmp/materials.screened.json

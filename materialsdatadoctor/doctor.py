@@ -57,10 +57,12 @@ class DataFormatError(ValueError):
 
 def decimal_text(x: Decimal) -> str:
     """Return a deterministic plain decimal without scientific notation."""
+    if x == 0:
+        return "0"
     s = format(x, "f")
     if "." in s:
         s = s.rstrip("0").rstrip(".")
-    return "0" if x == 0 else s
+    return s
 
 
 def parse_number(raw: str, field: str, *, nonnegative: bool) -> Decimal:
@@ -78,7 +80,7 @@ def parse_number(raw: str, field: str, *, nonnegative: bool) -> Decimal:
     if (nonnegative and x < 0) or (not nonnegative and x <= 0):
         qualifier = "nonnegative" if nonnegative else "strictly positive"
         raise ValueError(f"{field} must be {qualifier}")
-    return x
+    return Decimal(0) if x == 0 else x
 
 
 def validate(raw: bytes) -> dict[str, Any]:

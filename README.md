@@ -161,3 +161,40 @@ validated uncertainty propagation, or materials-performance improvement.
 
 Contributions that preserve explicit units and reproducible behavior are
 welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). MIT licensed.
+
+## Optional numeric limit screening (v0.2)
+
+Use `--limits` to compare accepted measurements with user-supplied closed numeric
+intervals, while preserving the original data-validation result:
+
+```sh
+python -m materialsdatadoctor examples/measurements.csv --limits examples/limits.json --json screened.json
+```
+
+Each configured measurement type requires explicit `minimum`, `maximum` decimal
+strings and a supported `unit`. Duplicate fields, unknown types, non-finite values
+and reversed/equal bounds are rejected. The report includes the SHA-256 of the
+limits file and normalized numeric bounds, and only accepted data rows are
+screened. Existing outputs remain unchanged unless the flag is supplied; the
+screening details are additive in JSON and human-readable counts, not written
+to existing CSV formats.
+
+Status definitions:
+
+- `interval_inside`: the whole stated value ± reported absolute uncertainty
+  interval lies inside the requested limits, including exact boundaries.
+- `interval_outside`: the stated interval is strictly disjoint.
+- `interval_overlap`: partial intersection or boundary touch when not wholly
+  inside.
+- `point_inside_uncertainty_missing` / `point_outside_uncertainty_missing`:
+  point-only information; neither establishes conformance.
+- `no_limit`: no bound was supplied for that measurement type.
+
+These classifications are numerical checks, not acceptance decisions,
+measurement uncertainty estimates, probability intervals, or certifications.
+A reported uncertainty may be zero; missing uncertainty is never converted to
+zero. Rejected input rows are explicitly excluded and counted. Exit status
+retains the original data-validation semantics (0 valid input, 1 invalid data,
+2 malformed configuration or structural/I/O error); screening status is not
+an acceptance gate. Read the report to interpret it. No physical specification,
+metrological traceability, or statistical distribution is assumed.
