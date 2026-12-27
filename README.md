@@ -1,5 +1,7 @@
 # MaterialsDataDoctor
 
+![MaterialsDataDoctor marketing illustration](docs/marketing/project-cover.jpg)
+
 **A small, auditable data-quality check for thin-film coupon characterization.**
 
 An AI-assisted materials workflow needs more than more data: it needs measurements
