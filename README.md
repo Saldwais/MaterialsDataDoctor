@@ -202,3 +202,15 @@ retains the original data-validation semantics (0 valid input, 1 invalid data,
 2 malformed configuration or structural/I/O error); screening status is not
 an acceptance gate. Read the report to interpret it. No physical specification,
 metrological traceability, or statistical distribution is assumed.
+
+## Check planned experiment completeness
+
+```sh
+python -m materialsdatadoctor examples/measurements.csv --plan examples/plan.json --json /tmp/materials-plan.json
+```
+
+The plan lists each expected `sample_id`, `measurement_type`, and `min_replicates`. Only accepted rows count, so rejected and duplicate measurements cannot satisfy the plan. Missing or insufficient groups make the command exit with 1 while still writing requested reports. Unplanned groups are listed for review. The bundled plan is synthetic and intentionally incomplete.
+
+## Latest verification
+
+On December 30, 2026, `python3 -m unittest discover -s tests -v`: **58/58 tests passed**. See [verification results](validation/2026-12-30-development.md). Only accepted rows count toward completeness. No new laboratory measurements were analyzed.
