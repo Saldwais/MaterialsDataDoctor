@@ -1,0 +1,22 @@
+[
+  {
+    "sample_id": "synthetic-A",
+    "measurement_type": "thickness",
+    "min_replicates": 3
+  },
+  {
+    "sample_id": "synthetic-A",
+    "measurement_type": "mass",
+    "min_replicates": 3
+  },
+  {
+    "sample_id": "synthetic-B",
+    "measurement_type": "thickness",
+    "min_replicates": 3
+  },
+  {
+    "sample_id": "synthetic-C",
+    "measurement_type": "mass",
+    "min_replicates": 2
+  }
+]
